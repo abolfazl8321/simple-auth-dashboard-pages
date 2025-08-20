@@ -1,0 +1,106 @@
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.1),
+    0 3px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 1000;
+  opacity: 0;
+  animation: slideDown 0.4s ease forwards;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  min-width: 300px;
+  max-width: 90vw;
+  
+  &.error {
+    border-top: 4px solid #ef4444;
+    color: #ef4444;
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.message {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: right;
+  width: 100%;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1200px) {
+  .toast {
+    min-width: 280px;
+    padding: 0.9rem 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .toast {
+    min-width: 260px;
+    padding: 0.85rem 1.3rem;
+    top: 15px;
+    
+    .message {
+      font-size: 0.9rem;
+    }
+    
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .toast {
+    min-width: calc(100% - 30px);
+    margin: 0 15px;
+    padding: 0.8rem 1.2rem;
+    top: 10px;
+    gap: 0.6rem;
+    
+    .message {
+      font-size: 0.85rem;
+    }
+    
+    .icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .toast {
+    min-width: calc(100% - 20px);
+    margin: 0 10px;
+    padding: 0.75rem 1rem;
+    
+    .message {
+      font-size: 0.8rem;
+    }
+  }
+}

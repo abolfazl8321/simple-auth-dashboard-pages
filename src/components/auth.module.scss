@@ -1,0 +1,155 @@
+.authPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 400px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(128, 222, 234, 0.5);
+  box-shadow: 
+    0 20px 60px rgba(79, 195, 247, 0.4),
+    0 10px 25px rgba(79, 195, 247, 0.3),
+    0 0 120px -20px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 15px rgba(128, 222, 234, 0.25);
+  transform: 
+    translateY(0)
+    perspective(1500px)
+    rotateX(3deg)
+    rotateY(1deg);
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: 
+      translateY(-15px)
+      perspective(1500px)
+      rotateX(-2deg)
+      rotateY(-1deg);
+    box-shadow: 
+      0 40px 80px rgba(79, 195, 247, 0.4),
+      0 25px 45px rgba(79, 195, 247, 0.3),
+      0 0 160px -20px rgba(0, 0, 0, 0.25),
+      inset 0 1px rgba(255, 255, 255, 0.6),
+      inset 0 -3px 20px rgba(128, 222, 234, 0.3);
+  }
+}
+
+.heading {
+  text-align: center;
+  font-weight: 700;
+  font-size: 24px;
+  color: #4fc3f7;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  margin-top: 20px;
+}
+
+.socialContainer {
+  margin-top: 2rem;
+  text-align: center;
+  
+  .title {
+    color: #80deea;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+}
+
+.socialButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  
+  button {
+    background: linear-gradient(135deg, #80deea, #4fc3f7);
+    border: none;
+    &:hover {
+      background: linear-gradient(135deg, #4fc3f7, #80deea);
+    }
+  }
+}
+
+
+.socialButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  
+  button {
+    background: linear-gradient(135deg, #80deea, #4fc3f7);
+    border: none;
+    &:hover {
+      background: linear-gradient(135deg, #4fc3f7, #80deea);
+    }
+  }
+}
+
+.agreement {
+  margin-top: 1.5rem;
+  text-align: center;
+  
+  a {
+    color: #80deea;
+    font-size: 0.75rem;
+    text-decoration: none;
+    
+    &:hover {
+      color: #4fc3f7;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    max-width: 350px;
+    padding: 1.5rem;
+  }
+
+  .heading {
+    font-size: 22px;
+    margin-bottom: 1.25rem;
+  }
+
+  .socialContainer {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .authPage {
+    padding: 15px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .heading {
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .socialButtons {
+    gap: 0.75rem;
+  }
+
+  .socialContainer {
+    margin-top: 1.25rem;
+    
+    .title {
+      font-size: 0.8rem;
+    }
+  }
+}
