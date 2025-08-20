@@ -25,7 +25,7 @@ export default function AuthPage() {
     resolver: zodResolver(schema)
   });
 
-  const onSubmit = async (_data: FormData) => {
+  const onSubmit = async () => {
     try {
       const res = await fetch("https://randomuser.me/api/?results=1&nat=us");
       if (!res.ok) throw new Error("خطا در دریافت اطلاعات کاربر");

@@ -3,9 +3,25 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "@/components/dashboard.module.scss";
 
+interface UserData {
+  name: {
+    first: string;
+    last?: string;
+  };
+  email?: string;
+  picture?: {
+    large?: string;
+    medium?: string;
+    thumbnail?: string;
+  };
+  login?: {
+    username?: string;
+  };
+}
+
 export default function DashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<UserData | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -15,7 +31,7 @@ export default function DashboardPage() {
       return;
     }
     try {
-      setUser(JSON.parse(userData));
+      setUser(JSON.parse(userData) as UserData);
     } catch {
       router.replace("/auth");
     }
@@ -30,7 +46,9 @@ export default function DashboardPage() {
         <div className={styles.welcomeIcon}>👋</div>
         <h1 className={styles.welcomeTitle}>
           خوش آمدید
-          <span className={styles.userName}>{user?.name?.first+user?.name?.last || "کاربر"}</span>
+          <span className={styles.userName}>
+            {(user?.name?.first || "") + (user?.name?.last ? " " + user.name.last : "") || "کاربر"}
+          </span>
         </h1>
         <p className={styles.welcomeText}>به پنل کاربری خود خوش آمدید</p>
       </div>
